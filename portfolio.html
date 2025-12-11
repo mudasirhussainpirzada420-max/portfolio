@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mudasir Pirzada — Frontend Developer</title>
+    <meta name="description" content="Portfolio of Mudasir Pirzada — Frontend Developer" />
+    <style>
+        :root {
+            --bg: #0b0f12;
+            --card: #0f1720;
+            --muted: #9aa5af;
+            --accent: #16a085;
+            /* teal/green accent */
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-2: rgba(255, 255, 255, 0.02);
+            --radius: 14px;
+            --fw-semibold: 600;
+            --transition: 350ms cubic-bezier(.2, .9, .3, 1);
+        }
+
+        /* Reset */
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(22, 160, 133, 0.06), transparent 8%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(0, 0, 0, 0.3), transparent 20%),
+                var(--bg);
+            color: #e6eef2;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.45;
+            padding: 32px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 28px;
+        }
+
+        /* Responsive */
+        @media (max-width:920px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 18px
+            }
+        }
+
+        /* Left sidebar card */
+        .sidebar {
+            background: linear-gradient(180deg, var(--card), rgba(255, 255, 255, 0.01));
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transform: translateY(10px);
+            animation: floatIn .7s var(--transition) ease both;
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(.995);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .avatar {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 220px;
+            background: linear-gradient(135deg, rgba(22, 160, 133, 0.08), rgba(0, 0, 0, 0.45));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            border: 1px dashed rgba(255, 255, 255, 0.02);
+            margin-bottom: 18px;
+        }
+
+        .name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f6fbfa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .role {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 16px
+        }
+
+        .bio {
+            color: var(--muted);
+            font-size: 13px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--glass-2);
+            margin-bottom: 12px
+        }
+
+        .contact {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .contact a {
+            color: #d9eef0;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color var(--transition)
+        }
+
+        .contact a:hover {
+            color: var(--accent)
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px
+        }
+
+        .socials a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: transform var(--transition), background var(--transition);
+        }
+
+        .socials a:hover {
+            transform: translateY(-6px);
+            background: linear-gradient(135deg, rgba(22, 160, 133, 0.08), rgba(22, 160, 133, 0.02))
+        }
+
+        /* Right content */
+        .content {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transform: translateY(10px);
+            animation: floatIn .8s var(--transition) ease both;
+        }
+
+        .section {
+            margin-bottom: 22px
+        }
+
+        .section h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #f1fbfa;
+        }
+
+        .section p {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(22, 160, 133, 0.14), rgba(22, 160, 133, 0.06));
+            color: #eafff5;
+            text-decoration: none;
+            border: 1px solid rgba(22, 160, 133, 0.12);
+            transition: transform var(--transition), box-shadow var(--transition);
+            box-shadow: 0 6px 18px rgba(16, 107, 93, 0.06);
+        }
+
+        .btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(22, 160, 133, 0.06)
+        }
+
+        /* Skills */
+        .skill {
+            margin-bottom: 14px;
+        }
+
+        .skill .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 8px
+        }
+
+        .bar {
+            height: 12px;
+            background: var(--glass);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .bar>i {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), #1abc9c);
+            border-radius: 10px;
+            transform-origin: left center;
+            transition: width 900ms cubic-bezier(.2, .9, .3, 1), box-shadow 300ms;
+            box-shadow: 0 6px 20px rgba(22, 160, 133, 0.06);
+        }
+
+        /* animate bars when visible (we'll use simple CSS load animation) */
+        .bar.html i {
+            width: 100%
+        }
+
+        .bar.css i {
+            width: 100%
+        }
+
+        .bar.bootstrap i {
+            width: 90%
+        }
+
+        .bar.java i {
+            width: 20%
+        }
+
+        /* Projects grid (placeholder) */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @media (max-width:720px) {
+            .projects {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(2, 6, 23, 0.6)
+        }
+
+        /* Contact form / links row */
+        .contact-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .pill {
+            padding: 10px 12px;
+            border-radius: 999px;
+            background: var(--glass);
+            font-size: 14px;
+            color: var(--muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        /* subtle moving gradient decor */
+        .decor {
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 220px;
+            height: 220px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, rgba(22, 160, 133, 0.06), rgba(255, 255, 255, 0.01));
+            filter: blur(24px);
+            opacity: 0.5;
+            transform: rotate(20deg);
+        }
+
+        /* footer */
+        footer {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 13px;
+            text-align: center
+        }
+
+        /* small tweaks */
+        .meta-small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            font-size: 13px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" role="main">
+        <!-- LEFT -->
+        <aside class="sidebar" aria-label="sidebar">
+            <div class="avatar" aria-hidden="true">
+                <!-- You can put a real photo here; this is a placeholder -->
+                <img src="WhatsApp Image 2025-12-11 at 01.37.44_a33ee2c6.jpg" alt="mudasir pirzada photo" style="width: 200px; height: 200px; object-fit:cover"/>
+                
+            </div>
+
+            <div class="mudasir pirzada">
+                <div>
+                    <div style="font-size:16px;font-weight:700">Mudasir Pirzada</div>
+                    <div class="role">Frontend Developer</div>
+                </div>
+                <div style="text-align:right">
+                    <div style="font-size:12px;color:var(--muted)">Location</div>
+                    <div style="font-size:13px">Sukkur, Pakistan</div>
+                </div>
+            </div>
+
+            <div class="bio">
+                Passionate frontend developer focusing on clean UI, smooth interactions, and responsive designs.
+                Experienced with HTML, CSS, Bootstrap and modern frontend tooling.
+            </div>
+
+            <div class="contact">
+                <a href="tel:03073594679" aria-label="Call number">
+                    <!-- phone icon (small) -->
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 3.08 4.18 2 2 0 0 1 5 2h3a2 2 0 0 1 2 1.72c.12.97.38 1.92.76 2.78a2 2 0 0 1-.45 2.11L9.91 9.91a15.05 15.05 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.11-.45c.86.37 1.8.63 2.78.76A2 2 0 0 1 22 16.92z"
+                            fill="currentColor" />
+                    </svg>
+                    <span>+92 3073594679</span>
+                </a>
+
+                <a href="mailto:mudasirhussainpirzada420@gmail.com" aria-label="Email">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 8.5v7A2.5 2.5 0 0 0 5.5 18h13A2.5 2.5 0 0 0 21 15.5v-7" stroke="currentColor"
+                            stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M21 6.5l-9 6-9-6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>mudasirhussainpirzada420@gmail.com</span>
+                </a>
+
+                <div class="socials" aria-hidden="false" style="margin-top:6px">
+                    <!-- GitHub placeholder: paste your link in href below -->
+                    <a href="https://github.com/mudasirhussainpirzada420-max" title="GitHub (https://github.com/mudasirhussainpirzada420-max)" aria-label="GitHub link">
+                        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2 .37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52 0-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.58.82-2.14-.08-.2-.36-1.01.08-2.1 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.09.16 1.9.08 2.1.51.56.82 1.27.82 2.14 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                        </svg>
+                    </a>
+
+                    <!-- LinkedIn placeholder: paste your link in href below -->
+                    <a href="https://www.linkedin.com/in/mudasir-pirzada-799a222bb" title="LinkedIn (https://www.linkedin.com/in/mudasir-pirzada-799a222bb)" aria-label="LinkedIn link">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.6v1.6h.05c.5-.9 1.72-1.85 3.55-1.85 3.8 0 4.5 2.5 4.5 5.75V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21H9z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="decor" aria-hidden="true"></div>
+        </aside>
+
+        <!-- RIGHT -->
+        <main class="content" aria-label="main content">
+            <section class="section" aria-labelledby="about-heading">
+                <h2 id="about-heading">About</h2>
+                <p>I'm a frontend developer who builds modern, responsive websites with polished UI, smooth animations
+                    and attention to detail. I enjoy converting designs into clean code and improving user experience
+                    with transitions and micro-interactions.</p>
+            </section>
+
+            <section class="section" aria-labelledby="skills-heading">
+                <h2 id="skills-heading">Skills</h2>
+
+                <div class="skill">
+                    <div class="meta">
+                        <div>HTML</div>
+                        <div class="meta-small">100%</div>
+                    </div>
+                    <div class="bar html" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                        <i></i>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="meta">
+                        <div>CSS</div>
+                        <div class="meta-small">100%</div>
+                    </div>
+                    <div class="bar css" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                        <i></i>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="meta">
+                        <div>Bootstrap</div>
+                        <div class="meta-small">90%</div>
+                    </div>
+                    <div class="bar bootstrap" role="progressbar" aria-valuenow="90" aria-valuemin="0"
+                        aria-valuemax="100">
+                        <i></i>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="meta">
+                        <div>Java (Beginner)</div>
+                        <div class="meta-small">20%</div>
+                    </div>
+                    <div class="bar java" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                        <i></i>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="projects-heading">
+                <h2 id="projects-heading">Selected Projects</h2>
+                <p class="meta-small" style="margin-bottom:10px">(Placeholders — add your project links and screenshots)</p>
+                    here)</p>
+
+                <div class="projects">
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                            <strong>Ideas Mall — UI</strong><span class="tag">HTML / CSS</span>
+                        </div>
+                        <p class="meta-small">A responsive landing page with carousel, video section and order form
+                            (example).</p>
+                        <div style="margin-top:12px;display:flex;gap:8px">
+                            <a class="btn" href="" onclick="return false">View</a>
+                            <a class="btn" href="#" onclick="return false">Code</a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                            <strong>Royal Hotel — Booking UI</strong><span class="tag">Bootstrap</span>
+                        </div>
+                        <p class="meta-small">Hotel booking UI, animated transitions, and booking form.</p>
+                        <div style="margin-top:12px;display:flex;gap:8px">
+                            <a class="btn" href="#" onclick="return false">View</a>
+                            <a class="btn" href="c:\Users\User\Desktop\project royal hotel" onclick="return false">Code</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="contact-heading">
+                <h2 id="contact-heading">Contact</h2>
+                <p class="meta-small">You can reach me by phone or email — links provided for convenience.</p>
+
+                <div style="margin-top:12px" class="contact-row">
+                    <a class="pill" href="tel:93949449494">📞 +92 3073594679</a>
+                    <a class="pill" href="mailto:mudasirhussainpirzada420@gmail.com">✉️ mudasirhussainpirzada420@gmail.com</a>
+                    <!-- GitHub / LinkedIn gaps: paste links below replacing href="#" -->
+                    <a class="pill" href="https://github.com/mudasirhussainpirzada420-max" title="GitHub (https://github.com/mudasirhussainpirzada420-max)">GitHub: mudasirhussainpirzada420-max</a>
+                    <a class="pill" href="https://www.linkedin.com/in/mudasir-pirzada-799a222bb" title="LinkedIn (https://www.linkedin.com/in/mudasir-pirzada-799a222bb)">LinkedIn: mudasir-pirzada-799a222bb</a>
+                </div>
+            </section>
+
+            <footer>
+                © <strong>Mudasir Pirzada</strong> — Frontend Developer • Built with HTML & CSS
+            </footer>
+        </main>
+    </div>
+
+</body>
+
+</html>
